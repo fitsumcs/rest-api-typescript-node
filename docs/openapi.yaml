@@ -1,0 +1,107 @@
+openapi: 3.0.0
+info:
+  title: Items API (YAML)
+  version: 1.0.0
+  description: Centralized OpenAPI specification in YAML.
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /items:
+    get:
+      summary: Get all items
+      description: Returns a list of all items
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              example:
+                - id: "1"
+                  name: "Milk"
+                  isInStore: true
+                  amountInStore: 10
+                - id: "2"
+                  name: "Bread"
+                  isInStore: false
+                  amountInStore: 0
+
+    post:
+      summary: Create a new item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  minLength: 3
+                isInStore:
+                  type: boolean
+                  default: false
+                amountInStore:
+                  type: number
+                  minimum: 1
+                  default: 1
+            example:
+              name: "Sugar"
+              isInStore: true
+              amountInStore: 8
+      responses:
+        "201":
+          description: Item created
+
+  /items/{id}:
+    get:
+      summary: Get item by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Success
+    put:
+      summary: Update item by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                isInStore:
+                  type: boolean
+                amountInStore:
+                  type: number
+            example:
+              name: "Updated Sugar"
+      responses:
+        "200":
+          description: Item updated
+    delete:
+      summary: Delete item by id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Item deleted
