@@ -27,13 +27,14 @@ A simple REST API for managing items, built with Express and TypeScript.
 ├── src/
 │   ├── app.ts
 │   ├── controllers/
+│   ├── config/
 │   ├── middelware/
 │   ├── repositories/
 │   ├── routes/
 │   ├── schema/
 │   ├── services/
-│   ├── swagger-jsdoc.ts
-│   └── swagger-yaml.ts
+│   ├── config/swagger-jsdoc.ts
+│   └── config/swagger-yaml.ts
 └── package.json
 ```
 
@@ -61,6 +62,51 @@ Both Swagger approaches are enabled:
 
 - JSDoc docs: `http://localhost:3000/api-docs/jsdoc`
 - YAML docs: `http://localhost:3000/api-docs/yaml`
+
+## Swagger Docs Setup
+
+### Required packages
+
+These packages are needed for docs:
+
+```bash
+npm install swagger-ui-express swagger-jsdoc yamljs
+npm install -D @types/swagger-ui-express @types/swagger-jsdoc @types/yamljs
+```
+
+### Docs configuration files
+
+- JSDoc config: `src/config/swagger-jsdoc.ts`
+- YAML loader config: `src/config/swagger-yaml.ts`
+- Centralized OpenAPI file: `docs/openapi.yaml`
+- Route annotations for JSDoc: `src/routes/item.route.ts`
+
+### How docs are mounted
+
+In `src/app.ts`:
+
+- `/api-docs/jsdoc` uses `swagger-jsdoc` + route JSDoc comments
+- `/api-docs/yaml` uses `docs/openapi.yaml`
+
+### Run and verify docs
+
+1. Start app:
+
+```bash
+npm run dev
+```
+
+2. Open in browser:
+
+- `http://localhost:3000/api-docs/jsdoc`
+- `http://localhost:3000/api-docs/yaml`
+
+### How to add documentation for new endpoints
+
+Choose one style (or keep both in sync):
+
+- **JSDoc approach**: add `@openapi` comment blocks near routes in `src/routes/*.ts`
+- **YAML approach**: add endpoint paths and schemas in `docs/openapi.yaml`
 
 ## Available Scripts
 

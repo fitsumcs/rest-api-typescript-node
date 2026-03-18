@@ -17,6 +17,17 @@ const router = Router();
  *     responses:
  *       200:
  *         description: Success
+ *         content:
+ *           application/json:
+ *             example:
+ *               - id: "101"
+ *                 name: "Laptop"
+ *                 isInStore: true
+ *                 amountInStore: 7
+ *               - id: "102"
+ *                 name: "Mouse"
+ *                 isInStore: true
+ *                 amountInStore: 30
  */
 router.get("/", getItems);                                                //List of Items
 /**
@@ -33,6 +44,13 @@ router.get("/", getItems);                                                //List
  *     responses:
  *       200:
  *         description: Success
+ *         content:
+ *           application/json:
+ *             example:
+ *               id: "101"
+ *               name: "Laptop"
+ *               isInStore: true
+ *               amountInStore: 7
  */
 router.get("/:id", getItemById);                                          //Get Item by Id
 /**
@@ -58,6 +76,13 @@ router.get("/:id", getItemById);                                          //Get 
  *     responses:
  *       201:
  *         description: Item created
+ *         content:
+ *           application/json:
+ *             example:
+ *               id: "103"
+ *               name: "Keyboard"
+ *               isInStore: true
+ *               amountInStore: 20
  */
 router.post("/", validate(CreateItemSchema), createItem);                 //Create Item
 /**
@@ -87,6 +112,13 @@ router.post("/", validate(CreateItemSchema), createItem);                 //Crea
  *     responses:
  *       200:
  *         description: Item updated
+ *         content:
+ *           application/json:
+ *             example:
+ *               id: "103"
+ *               name: "Mechanical Keyboard"
+ *               isInStore: true
+ *               amountInStore: 18
  */
 router.put("/:id", validate(UpdateItemSchema), updateItem);               //Update Item
 /**

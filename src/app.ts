@@ -1,9 +1,9 @@
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 
+import swaggerJSDocSpec from "./config/swagger-jsdoc";
+import swaggerYamlSpec from "./config/swagger-yaml";
 import itemRoutes from "./routes/item.route";
-import swaggerJSDocSpec from "./swagger-jsdoc";
-import swaggerYamlSpec from "./swagger-yaml";
 
 const app = express();
 const PORT = 3000;
